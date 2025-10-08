@@ -1,0 +1,108 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Online Proctoring — Admin Portal</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header><h1>Online Exam Proctoring — Admin Portal</h1></header>
+
+    <div class="grid">
+        <section class="card">
+          <header class="card-head"><h2 class="fancy">Cheating Detector</h2></header>
+          <div class="card-body">
+            <p class="small">This section randomly marks one student as cheating at an interval of 7 seconds and warns them; warnings reduce marks (first warning reduces marks by 20%, second warning sets marks to 0 and terminates the exam).</p>
+            <div class="controls">
+              <button id="start-detector" class="btn primary">Start Detector</button>
+              <button id="stop-detector" class="btn">Stop Detector</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <header class="card-head"><h2>Clocks (Berkeley)</h2></header>
+          <div class="card-body">
+            <label class="inline"><span class="label">Master time</span>
+              <input id="master-time" type="datetime-local" />
+            </label>
+            <div class="controls">
+              <button id="sync-clocks" class="btn">Synchronize Clocks</button>
+            </div>
+            <pre id="clocks" class="mono"></pre>
+          </div>
+        </section>
+
+        <section class="card">
+          <header class="card-head"><h2>Ricart–Agrawala</h2></header>
+          <div class="card-body">
+            <div class="controls">
+              <button id="ra-request" class="btn">Simulate Request</button>
+              <button id="ra-release" class="btn">Release CS</button>
+            </div>
+            <pre id="ra-status" class="mono"></pre>
+          </div>
+        </section>
+
+        <section class="card">
+          <header class="card-head"><h2>Deadlock Simulation</h2></header>
+          <div class="card-body">
+            <div class="controls">
+              <button id="simulate-deadlock" class="btn">Simulate Deadlock</button>
+            </div>
+            <pre id="deadlock-log" class="mono"></pre>
+          </div>
+        </section>
+
+        <section class="card">
+          <header class="card-head"><h2>Load Balancer</h2></header>
+          <div class="card-body">
+            <label class="inline"><span class="label">Requests to assign</span>
+              <input id="load-n" type="number" value="15" />
+            </label>
+            <div class="controls">
+              <button id="load-bomb" class="btn">Bomb Server</button>
+            </div>
+            <pre id="load-log" class="mono"></pre>
+          </div>
+        </section>
+
+        <section class="card">
+          <header class="card-head"><h2>Replication</h2></header>
+          <div class="card-body">
+            <div class="controls">
+              <button id="replica-prepare" class="btn">Prepare Replica</button>
+              <button id="replica-read" class="btn">Read chunk_0</button>
+            </div>
+            <pre id="replica-log" class="mono"></pre>
+          </div>
+        </section>
+      </div>
+
+    <section class="fullcard">
+      <h2>Teacher & Student Views</h2>
+      <div class="row">
+        <div class="col">
+          <h3>Teacher</h3>
+          <button id="teacher-download" class="btn primary">Download Marks (.xlsx)</button>
+          <button id="teacher-refresh" class="btn">Refresh</button>
+          <pre id="teacher-view" class="mono"></pre>
+        </div>
+        <div class="col">
+          <h3>Student</h3>
+          <label>Student ID: <input id="student-id" type="number" min="0" max="19" value="0"></label>
+          <button id="student-refresh" class="btn">Get My Marks</button>
+          <pre id="student-view" class="mono"></pre>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <small>Demo — clocks & timings shortened for quick testing where indicated. UI is vanilla JS + CSS.</small>
+    </footer>
+  </div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
